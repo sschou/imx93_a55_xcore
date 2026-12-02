@@ -1,0 +1,16 @@
+[Unit]
+Description=xcore telemetry service (M33 messages to SQLite)
+# The database lives under /var/lib/xcore.
+RequiresMountsFor=/var/lib/xcore
+# Retry until the RPMsg endpoint can be created, then keep running.
+StartLimitIntervalSec=0
+# Runs after heartbeat is up
+After=xcore_heartbeat.service
+
+[Service]
+ExecStart=/usr/bin/xcore_service
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

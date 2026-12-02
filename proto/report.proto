@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+message Report {
+  oneof payload{
+    Bme280Stat sensor_data = 1;
+  }
+}
+
+message Bme280Stat {
+  uint32 node_id     = 1;
+  int32  temperature = 2;  // milli °C
+  int32  pressure    = 3;  // Pa * 10
+  int32  humidity    = 4;  // milli %RH
+}

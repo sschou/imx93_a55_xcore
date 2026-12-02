@@ -1,0 +1,12 @@
+[Unit]
+Description=xcore heartbeat to the M33 supervisor
+
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/xcore_heartbeat
+RemainAfterExit=yes
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
